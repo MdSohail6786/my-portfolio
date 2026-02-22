@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-navy: #0A1628;
+  --color-surface: #0F2040;
+  --color-sap-blue: #007DB8;
+  --color-gold: #C9A84C;
+  --color-text-primary: #F0F4FF;
+  --color-text-muted: #8A9BB5;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(201, 168, 76, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+* {
+  border-color: var(--color-sap-blue);
+}
+
+body {
+  background-color: var(--color-navy);
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global animation optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hardware acceleration for animations */
+.glass-card,
+.motion-component,
+.animate-on-scroll {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, .interactive {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card {
+  background-color: rgba(15, 32, 64, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 125, 184, 0.2);
+  border-radius: 0.5rem;
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: box-shadow, transform;
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 40px rgba(201, 168, 76, 0.6);
+  transform: translateY(-2px);
+}
+
+.blue-glow {
+  box-shadow: 0 0 20px rgba(0, 125, 184, 0.3);
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: box-shadow, transform;
+}
+
+.blue-glow:hover {
+  box-shadow: 0 0 40px rgba(0, 125, 184, 0.6);
+  transform: translateY(-2px);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #ffffff, #007DB8, #C9A84C);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.section-number {
+  font-size: 200px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  opacity: 0.1;
+  position: absolute;
+  z-index: -10;
+  color: #C9A84C;
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: #C9A84C;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: difference;
+  /* Use CSS custom properties for instant positioning */
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%));
+  transition: none; /* No transition for instant follow */
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color, #C9A84C);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: difference;
+  /* Use CSS custom properties with subtle lag effect */
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) scale(var(--scale, 1));
+  transition: transform 0.08s ease, border-color 0.15s ease; /* Very subtle lag on ring only */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A1628;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #007DB8, #C9A84C);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #C9A84C, #007DB8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #007DB8, #C9A84C);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #C9A84C, #007DB8);
+}
